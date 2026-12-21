@@ -1,0 +1,11 @@
+[package]
+name = "htdemucs-turbo"
+license = "MIT"
+description = "NVIDIA TensorRT and cuFFT music separation in Rust"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ort = { version = "=2.0.0-rc.12", default-features = false, features = ["std", "load-dynamic", "cuda", "tensorrt", "api-24"] }
+hound="3.5.1"

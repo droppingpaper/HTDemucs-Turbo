@@ -1,0 +1,4 @@
+*.gz binary
+*.tsv text eol=lf
+*.rs text eol=lf
+*.py text eol=lf
