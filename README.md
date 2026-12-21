@@ -2,6 +2,17 @@
 
 Split stereo music into **vocals** and **instrumental** WAV files with Rust, TensorRT and cuFFT on Windows x64.
 
+## Performance
+
+On an **NVIDIA GeForce RTX 4060 Ti (8 GB)**, Turbo separated 10 tracks totaling **28 minutes and 47 seconds** in **24.49 seconds** from launch to exit with cached TensorRT engines.
+
+| Measurement | Median time | Throughput |
+| --- | ---: | ---: |
+| Batch processing, including WAV reads and writes | 20.12 s | **85.83× real time** |
+| Full CLI run, including model loading and warm-up | 24.49 s | **70.51× real time** |
+
+Results are medians of [three runs](#verify) using the same stereo 44.1 kHz float32 WAV files. Both measurements exclude input conversion and first-time TensorRT engine compilation. The multipliers compare audio duration with elapsed time, not Turbo with stock HTDemucs.
+
 ## Setup
 
 - Install Python 3.11+, Rust via rustup (stable MSVC x64), and Visual Studio C++ Build Tools.
